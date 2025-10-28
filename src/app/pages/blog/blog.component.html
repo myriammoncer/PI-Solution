@@ -1,0 +1,125 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content text-center">
+      <h1 class="hero-title">Blog & Ressources</h1>
+      <p class="hero-description">
+        Découvrez nos articles, conseils et ressources pour vous accompagner dans votre transformation digitale.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Section -->
+<section class="filter-section">
+  <div class="container">
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let category of categories" 
+        class="filter-btn"
+        [class.active]="selectedCategory === category"
+        (click)="filterPosts(category)">
+        {{ category }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Posts -->
+<section class="blog-section">
+  <div class="container">
+    <div class="blog-grid">
+      <article class="blog-card card" *ngFor="let post of filteredPosts">
+        <div class="blog-image">
+          <div class="blog-icon">{{ post.image }}</div>
+          <div class="blog-category">{{ post.category }}</div>
+        </div>
+        
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-date">{{ formatDate(post.date) }}</span>
+            <span class="blog-read-time">{{ post.readTime }} de lecture</span>
+          </div>
+          
+          <h2 class="blog-title">{{ post.title }}</h2>
+          <p class="blog-excerpt">{{ post.excerpt }}</p>
+          
+          <div class="blog-tags">
+            <span class="tag" *ngFor="let tag of post.tags">{{ tag }}</span>
+          </div>
+          
+          <div class="blog-footer">
+            <div class="blog-author">
+              <span class="author-name">Par {{ post.author }}</span>
+            </div>
+            <a href="#" class="read-more-btn">
+              Lire la suite
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section bg-secondary">
+  <div class="container">
+    <div class="newsletter-content text-center">
+      <h2 class="newsletter-title">Restez informé</h2>
+      <p class="newsletter-description">
+        Abonnez-vous à notre newsletter pour recevoir nos derniers articles et conseils directement dans votre boîte mail.
+      </p>
+      <form class="newsletter-form">
+        <div class="form-group">
+          <input 
+            type="email" 
+            placeholder="Votre adresse email" 
+            class="newsletter-input"
+            required>
+          <button type="submit" class="btn btn-primary">
+            S'abonner
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Resources Section -->
+<section class="resources-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Ressources utiles</h2>
+      <p class="section-description">
+        Outils et guides gratuits pour vous accompagner dans vos projets
+      </p>
+    </div>
+    
+    <div class="resources-grid">
+      <div class="resource-card card">
+        <div class="resource-icon">📋</div>
+        <h3>Guide de développement web</h3>
+        <p>Un guide complet pour débuter dans le développement web moderne.</p>
+        <a href="#" class="btn btn-secondary">Télécharger</a>
+      </div>
+      
+      <div class="resource-card card">
+        <div class="resource-icon">📱</div>
+        <h3>Checklist app mobile</h3>
+        <p>Une checklist complète pour le lancement de votre application mobile.</p>
+        <a href="#" class="btn btn-secondary">Télécharger</a>
+      </div>
+      
+      <div class="resource-card card">
+        <div class="resource-icon">📊</div>
+        <h3>Template de devis</h3>
+        <p>Modèle de devis professionnel pour vos projets digitaux.</p>
+        <a href="#" class="btn btn-secondary">Télécharger</a>
+      </div>
+    </div>
+  </div>
+</section>

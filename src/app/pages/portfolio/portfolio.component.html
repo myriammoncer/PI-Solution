@@ -1,0 +1,118 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content text-center">
+      <h1 class="hero-title">Nos Réalisations</h1>
+      <p class="hero-description">
+        Découvrez nos projets récents et laissez-vous inspirer par nos solutions digitales innovantes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Section -->
+<section class="filter-section">
+  <div class="container">
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let category of categories" 
+        class="filter-btn"
+        [class.active]="selectedCategory === category"
+        (click)="filterProjects(category)">
+        {{ category }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Grid -->
+<section class="projects-section">
+  <div class="container">
+    <div class="projects-grid">
+      <div class="project-card card" *ngFor="let project of filteredProjects">
+        <div class="project-image">
+          <div class="project-icon">{{ project.image }}</div>
+          <div class="project-category">{{ project.category }}</div>
+        </div>
+        
+        <div class="project-content">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+          
+          <div class="project-technologies">
+            <span class="tech-tag" *ngFor="let tech of project.technologies">
+              {{ tech }}
+            </span>
+          </div>
+          
+          <div class="project-features">
+            <h4>Fonctionnalités :</h4>
+            <ul>
+              <li *ngFor="let feature of project.features">{{ feature }}</li>
+            </ul>
+          </div>
+          
+          <div class="project-meta">
+            <div class="meta-item">
+              <strong>Client :</strong> {{ project.client }}
+            </div>
+            <div class="meta-item">
+              <strong>Durée :</strong> {{ project.duration }}
+            </div>
+            <div class="meta-item">
+              <strong>Statut :</strong> 
+              <span class="status" [class.completed]="project.status === 'Terminé'" 
+                    [class.in-progress]="project.status === 'En cours'">
+                {{ project.status }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section bg-secondary">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Projets Réalisés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">30+</div>
+        <div class="stat-label">Clients Satisfaits</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Taux de Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Support Client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content text-center">
+      <h2 class="cta-title">Vous avez un projet en tête ?</h2>
+      <p class="cta-description">
+        Contactez-nous pour discuter de votre projet et obtenir un devis personnalisé.
+      </p>
+      <div class="cta-buttons">
+        <a routerLink="/contact" class="btn btn-primary btn-lg">
+          Démarrer mon projet
+        </a>
+        <a routerLink="/services" class="btn btn-secondary btn-lg">
+          Découvrir nos services
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

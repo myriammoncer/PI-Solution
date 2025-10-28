@@ -1,0 +1,29 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <div class="nav-logo">
+        <a routerLink="/home" class="logo-link">
+          <span class="logo-text">π Solution</span>
+        </a>
+      </div>
+
+      <!-- Navigation Menu -->
+      <div class="nav-menu" [class.active]="isMenuOpen">
+        <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Accueil</a>
+        <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Services</a>
+        <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Portfolio</a>
+        <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()" class="nav-link">À propos</a>
+        <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Blog</a>
+        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()" class="nav-link contact-btn">Contact</a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="nav-toggle" (click)="toggleMenu()">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+</header>

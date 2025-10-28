@@ -1,0 +1,149 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-background"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text animate-fade-in">
+        <h1 class="hero-title">
+          Transformons vos idées en 
+          <span class="text-primary">solutions digitales</span> 
+          performantes
+        </h1>
+        <p class="hero-description">
+          π Solution accompagne les PME et startups dans leur croissance technologique et marketing. 
+          Notre équipe de 4 passionnés du digital vous offre des solutions sur mesure.
+        </p>
+        <div class="hero-buttons">
+          <a routerLink="/contact" class="btn btn-primary btn-lg">
+            Demander un devis
+          </a>
+          <a routerLink="/services" class="btn btn-secondary btn-lg">
+            Découvrir nos services
+          </a>
+        </div>
+      </div>
+      <div class="hero-image animate-slide-in-right">
+        <div class="hero-graphic">
+          <div class="floating-card card-1">
+            <div class="card-icon">💻</div>
+            <div class="card-text">Web</div>
+          </div>
+          <div class="floating-card card-2">
+            <div class="card-icon">📱</div>
+            <div class="card-text">Mobile</div>
+          </div>
+          <div class="floating-card card-3">
+            <div class="card-icon">📈</div>
+            <div class="card-text">Marketing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>À propos de π Solution</h2>
+      <p class="section-description">
+        Fondée par 4 passionnés du digital, π Solution accompagne les PME et startups 
+        dans leur croissance technologique et marketing avec des solutions innovantes et performantes.
+      </p>
+    </div>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-icon">🚀</div>
+        <h3>Innovation</h3>
+        <p>Nous utilisons les dernières technologies pour créer des solutions d'avant-garde.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🤝</div>
+        <h3>Proximité</h3>
+        <p>Une relation de confiance et un accompagnement personnalisé pour chaque client.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🔍</div>
+        <h3>Transparence</h3>
+        <p>Communication claire et suivi régulier de vos projets avec des rapports détaillés.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">⚡</div>
+        <h3>Performance</h3>
+        <p>Des solutions optimisées pour des résultats mesurables et durables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section bg-secondary">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Nos Services Principaux</h2>
+      <p class="section-description">
+        Des solutions complètes pour transformer votre vision en réalité digitale
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card card" *ngFor="let service of services">
+        <div class="service-icon">{{ service.icon }}</div>
+        <h3 class="service-title">{{ service.title }}</h3>
+        <p class="service-description">{{ service.description }}</p>
+        <ul class="service-features">
+          <li *ngFor="let feature of service.features">{{ feature }}</li>
+        </ul>
+        <a routerLink="/contact" class="btn btn-primary">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Ce que disent nos clients</h2>
+      <p class="section-description">
+        Découvrez les témoignages de nos clients satisfaits
+      </p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card card" *ngFor="let testimonial of testimonials">
+        <div class="testimonial-rating">
+          <span *ngFor="let star of [1,2,3,4,5]" class="star">⭐</span>
+        </div>
+        <blockquote class="testimonial-content">
+          "{{ testimonial.content }}"
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="author-info">
+            <h4 class="author-name">{{ testimonial.name }}</h4>
+            <p class="author-company">{{ testimonial.company }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section bg-primary">
+  <div class="container">
+    <div class="cta-content text-center">
+      <h2 class="cta-title">Prêt à transformer votre projet ?</h2>
+      <p class="cta-description">
+        Contactez-nous dès aujourd'hui pour discuter de vos besoins et obtenir un devis personnalisé.
+      </p>
+      <div class="cta-buttons">
+        <a routerLink="/contact" class="btn btn-secondary btn-lg">
+          Contactez-nous
+        </a>
+        <a routerLink="/portfolio" class="btn btn-outline btn-lg">
+          Voir nos réalisations
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

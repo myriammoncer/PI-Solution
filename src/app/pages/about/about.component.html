@@ -1,0 +1,116 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content text-center">
+      <h1 class="hero-title">À propos de π Solution</h1>
+      <p class="hero-description">
+        Fondée par 4 passionnés du digital, π Solution accompagne les PME et startups 
+        dans leur croissance technologique et marketing avec des solutions innovantes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Story Section -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-content">
+      <div class="story-text">
+        <h2>Notre Histoire</h2>
+        <p>
+          π Solution incarne l'alliance parfaite entre l'expertise technique et l'innovation humaine. Née de la passion commune de 4 co-fondateurs unis par une vision partagée, notre agence réunit 3 développeurs experts et une développeuse qui, avec ses 1m53, représente le « 0,14 » qui fait toute la différence !
+          Notre nom puise sa symbolique dans cette complémentarité unique. À l'image du nombre π (3,14), nous combinons la rigueur mathématique de nos développeurs à la créativité et la perspective unique de notre développeuse. Ensemble, nous formons une équipe soudée où la diversité des talents et des regards devient notre force première.</p>
+          <p>
+            Chez π Solution, nous croyons que c'est cette alchimie particulière qui nous permet de proposer des solutions digitales qui allient parfaitement performance technique et sensibilité utilisateur. La technologie la plus avancée prend tout son sens lorsqu'elle est portée par une intelligence collective riche et diverse        </p>
+        <div class="story-stats">
+          <div class="stat-item" *ngFor="let stat of stats">
+            <div class="stat-number">{{ stat.number }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-visual">
+        <div class="visual-card">
+          <div class="visual-icon">🚀</div>
+          <h3>Notre Vision</h3>
+          <p>Devenir le partenaire technologique de référence en Tunisie, en accompagnant la transformation digitale des entreprises.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section bg-secondary">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Notre Équipe</h2>
+      <p class="section-description">
+        Découvrez les talents qui composent π Solution
+      </p>
+    </div>
+    
+    <div class="team-grid">
+      <div class="team-member card" *ngFor="let member of team">
+        <div class="member-image">
+          <img [src]="member.image" 
+               [alt]="member.name" 
+               class="member-avatar"
+               (error)="onImageError($event)">
+        </div>
+        <div class="member-info">
+          <h3 class="member-name">{{ member.name }}</h3>
+          <p class="member-role">{{ member.role }}</p>
+          <p class="member-experience">{{ member.experience }} d'expérience</p>
+          <p class="member-description">{{ member.description }}</p>
+          <div class="member-skills">
+            <span class="skill-tag" *ngFor="let skill of member.skills">
+              {{ skill }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Nos Valeurs</h2>
+      <p class="section-description">
+        Les principes qui guident notre travail au quotidien
+      </p>
+    </div>
+    
+    <div class="values-grid">
+      <div class="value-item" *ngFor="let value of values">
+        <div class="value-icon">{{ value.icon }}</div>
+        <h3 class="value-title">{{ value.title }}</h3>
+        <p class="value-description">{{ value.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content text-center">
+      <h2 class="cta-title">Travaillons ensemble</h2>
+      <p class="cta-description">
+        Vous avez un projet ? Contactez-nous pour discuter de vos besoins et découvrir 
+        comment nous pouvons vous accompagner.
+      </p>
+      <div class="cta-buttons">
+        <a routerLink="/contact" class="btn btn-primary btn-lg">
+          Contactez-nous
+        </a>
+        <a routerLink="/portfolio" class="btn btn-secondary btn-lg">
+          Voir nos réalisations
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
